@@ -1,0 +1,13 @@
+{
+  "actions": [
+    {"event_id":"2024-07-08","site_id":"FS11000000016","kind":"traffic reopened after pumping","time":"2024-07-08T10:30:00+05:30","precision":"approximate reported action time","source":"https://indianexpress.com/article/cities/mumbai/mumbai-heaviest-rain-in-24-hours-in-5-years-train-bus-services-hit-schools-closed-9439703/"},
+    {"event_id":"2025-08-18-19","site_id":"FS11000000016","kind":"traffic closed due to reported flooding","time":"2025-08-18T09:40:00+05:30","precision":"reported action time","source":"https://www.mid-day.com/amp/mumbai/mumbai-news/article/mumbai-rains-andheri-subway-sinks-again-24th-shutdown-this-monsoon-23590061"}
+  ],
+  "station_rain": [
+    {"event_id":"2024-07-08","station":"Santacruz IMD observatory","start":"2024-07-08T02:30:00+05:30","end":"2024-07-08T05:30:00+05:30","rain_mm":170,"source":"https://www.hindustantimes.com/india-news/mumbai-rain-low-lying-areas-flooded-trains-disrupted-schools-colleges-shut-101720419128436.html"},
+    {"event_id":"2024-07-08","station":"Santacruz IMD observatory","start":"2024-07-07T08:30:00+05:30","end":"2024-07-08T08:30:00+05:30","rain_mm":268,"source":"https://www.hindustantimes.com/india-news/mumbai-rain-low-lying-areas-flooded-trains-disrupted-schools-colleges-shut-101720419128436.html"},
+    {"event_id":"2024-07-20","station":"Colaba IMD observatory","duration_hours":24,"report_date":"2024-07-20","rain_mm":110,"precision":"rounded to nearest reported centimetre; cutoff unstated","source":"https://mausam.imd.gov.in/Forecast/mcmarq/mcmarq_data/Press%20release%20No.%204dated%2020%20July%202024%20on%20%20heavy%20rainfall%20%20activity%20over%20Maharashtra.pdf"},
+    {"event_id":"2024-07-20","station":"Santacruz IMD observatory","duration_hours":24,"report_date":"2024-07-20","rain_mm":80,"precision":"rounded to nearest reported centimetre; cutoff unstated","source":"https://mausam.imd.gov.in/Forecast/mcmarq/mcmarq_data/Press%20release%20No.%204dated%2020%20July%202024%20on%20%20heavy%20rainfall%20%20activity%20over%20Maharashtra.pdf"},
+    {"event_id":"2025-08-18-19","station":"Santacruz airport","window_label":"15–20 Aug 2025","report_date":"2025-08-21","rain_mm":875,"precision":"date-range totals; clock times unstated","source":"https://internal.imd.gov.in/press_release/20250821_pr_4236.pdf"}
+  ]
+}

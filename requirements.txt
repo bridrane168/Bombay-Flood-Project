@@ -1,0 +1,16 @@
+Flask>=3.0,<4
+geopandas>=1.0,<2
+h5py>=3.10,<4
+joblib>=1.4,<2
+numpy>=1.26,<3
+pandas>=2.2,<3
+pyarrow>=16,<26
+pyproj>=3.6,<4
+requests>=2.31,<3
+scikit-learn==1.9.1
+shapely>=2.0,<3
+tifffile>=2024.8.30
+rasterio>=1.4,<2
+earthaccess>=0.19,<1
+xgboost==3.4.1
+matplotlib>=3.9,<4

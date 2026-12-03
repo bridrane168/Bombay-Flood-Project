@@ -1,0 +1,147 @@
+[
+  {
+    "name": "Mumbai municipal study grid and wards",
+    "source": "Municipal Corporation of Greater Mumbai via OpenCity and the World Bank reproducibility catalog",
+    "url": "https://data.opencity.in/dataset/mumbai-wards-map",
+    "description": "Existing UTM 43N cells clipped to the supplied ward footprint. Ward labels use the largest polygon overlap.",
+    "spatial": "Nominal 500 m × 500 m cells and vector ward polygons",
+    "temporal": "Static snapshot. Historical validity dates are unknown.",
+    "usage": "Prediction geometry, coverage, grid identifiers and ward boundaries",
+    "provenance": "Derived from real geographic data",
+    "files": ["data/processed/phase2/geography.parquet", "data/raw/boundary/mumbai.geojson"]
+  },
+  {
+    "name": "NASA GPM IMERG Final V07",
+    "source": "NASA GPM and NOAA AOML archive mirror",
+    "url": "https://gpm.nasa.gov/data/imerg",
+    "description": "Satellite–gauge precipitation estimates. Both half-hour depths must be available to construct an hour.",
+    "spatial": "0.1° native pixels",
+    "temporal": "30 minutes, aggregated to hourly windows",
+    "usage": "Simulation rainfall forcing and historical prediction inputs",
+    "provenance": "Real satellite-derived estimates calibrated with gauges",
+    "files": ["data/processed/phase2/imerg_hourly.parquet", "data/processed/phase1/rain_cell_mapping.parquet"]
+  },
+  {
+    "name": "UCI PERSIANN-CCS hourly archive",
+    "source": "UCI Center for Hydrometeorology and Remote Sensing",
+    "url": "https://chrsdata.eng.uci.edu/dev/",
+    "description": "Archived cloud-classification precipitation estimates with native pixel mapping. Unavailable pixels stay missing.",
+    "spatial": "0.04° native pixels",
+    "temporal": "Hourly, selected archive windows",
+    "usage": "Simulation rainfall forcing and historical prediction inputs",
+    "provenance": "Real satellite-derived estimates",
+    "files": ["data/processed/phase2/persiann_hourly.parquet", "data/processed/phase1/persiann_cell_mapping.parquet"]
+  },
+  {
+    "name": "Copernicus DEM GLO-30",
+    "source": "Copernicus Space Component, ESA",
+    "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+    "description": "Digital surface model used for mean elevation, slope, relief and neighborhood-relative elevation.",
+    "spatial": "Nominal 30 m, aggregated to grid cells",
+    "temporal": "Static elevation product",
+    "usage": "Terrain predictors, surface routing offline and terrain map layers",
+    "provenance": "Real remote-sensing data",
+    "files": ["data/processed/copernicus_mumbai.tif", "data/processed/phase2/geography.parquet"]
+  },
+  {
+    "name": "BMC storm-water drains and manholes",
+    "source": "Brihanmumbai Municipal Corporation",
+    "url": "https://portal.mcgm.gov.in/",
+    "description": "Mapped drain lines and manhole locations. The Phase 2 drain predictors use records marked Existing.",
+    "spatial": "Vector lines and points",
+    "temporal": "Static inventory. Survey and operating history are unknown.",
+    "usage": "Drain distance, drain density, manhole density, offline drainage proxy and infrastructure overlays",
+    "provenance": "Real municipal inventory",
+    "files": ["data/processed/drains.parquet", "data/processed/manholes.parquet"]
+  },
+  {
+    "name": "ESA WorldCover 2021 v200",
+    "source": "ESA WorldCover project",
+    "url": "https://esa-worldcover.org/en/data-access",
+    "description": "Terrestrial and built-up land classes. The map shows built-up area fraction by cell.",
+    "spatial": "10 m native, evaluated on the 30 m analysis lattice",
+    "temporal": "2021 reference year",
+    "usage": "Land-cover predictor, eligibility and offline infiltration and roughness proxies",
+    "provenance": "Real satellite-derived land cover",
+    "files": ["data/raw/phase1/worldcover_2021_mumbai.tif", "data/processed/phase2/geography.parquet"]
+  },
+  {
+    "name": "JRC Global Surface Water seasonality",
+    "source": "European Commission Joint Research Centre",
+    "url": "https://global-surface-water.appspot.com/download",
+    "description": "Known seasonal and permanent water reference used with WorldCover to define ordinarily dry modeled land.",
+    "spatial": "30 m analysis lattice",
+    "temporal": "2024 seasonality reference",
+    "usage": "Land eligibility and historical satellite coverage masks",
+    "provenance": "Real satellite-derived classification",
+    "files": ["data/processed/phase1/static_features.parquet"]
+  },
+  {
+    "name": "Reported and registered Mumbai waterlogging",
+    "source": "BMC register and source-reviewed local reporting",
+    "url": "https://dm.mcgm.gov.in/",
+    "description": "Registered sites and separately dated reports matched by place name. Reporting coverage is unknown.",
+    "spatial": "Approximate site locations mapped to existing cells",
+    "temporal": "Dated incidents in selected years and a static register",
+    "usage": "Historical Events, map markers, and cell evidence",
+    "provenance": "Real reports and municipal register",
+    "files": ["data/processed/historical_waterlogging.json", "data/historical-occurrences.json"]
+  },
+  {
+    "name": "NASA OPERA DSWx-S1 V1 BWTR",
+    "source": "NASA JPL OPERA and PO.DAAC",
+    "url": "https://podaac.jpl.nasa.gov/dataset/OPERA_L3_DSWX-S1_V1",
+    "description": "Sentinel-1 water detections with a shared land mask and coverage checks. Shallow urban flooding can be missed.",
+    "spatial": "30 m native, summarized by cell",
+    "temporal": "Selected June–September 2025 overpasses",
+    "usage": "Historical satellite evidence and existing Phase 2 proxy comparison",
+    "provenance": "Real radar-derived observations",
+    "files": ["data/processed/phase1/satellite_observations.parquet"]
+  },
+  {
+    "name": "Copernicus EMS Global Flood Monitoring",
+    "source": "Copernicus Emergency Management Service",
+    "url": "https://global-flood.emergency.copernicus.eu/",
+    "description": "Separate Sentinel-1 flood extent, exclusion and advisory masks. Coverage varies by scene.",
+    "spatial": "20 m native, evaluated on the 30 m analysis lattice",
+    "temporal": "Selected August and September 2025 scenes",
+    "usage": "Historical flood observation context",
+    "provenance": "Real radar-derived observations",
+    "files": ["data/processed/phase1/gfm_observations.parquet"]
+  },
+  {
+    "name": "Phase 2 simulation training targets",
+    "source": "Mumbai Flood Lab offline hydrological ensemble",
+    "url": "",
+    "description": "Shallow surface ponding defined by depth and eligible land coverage at issue time plus 60 minutes.",
+    "spatial": "90 m routing lattice aggregated to the existing 500 m grid",
+    "temporal": "Hourly labels over selected archived rainfall sequences",
+    "usage": "Supervised fitting, calibration, threshold selection and held-out evaluation",
+    "provenance": "Simulated targets driven by real rainfall and geography",
+    "files": ["data/processed/phase2/training.parquet", "data/processed/phase2/evaluation.json"]
+  },
+  {
+    "name": "BMC automatic weather station pilot",
+    "source": "BMC Disaster Management weather panel",
+    "url": "https://dm.mcgm.gov.in/",
+    "description": "Local pilot observations retain the measurement timestamp and local receipt time; provider publication time is unknown.",
+    "spatial": "Individual station points",
+    "temporal": "15-minute rain-gauge readings",
+    "usage": "Current rainfall context when the local pilot has fresh observations",
+    "provenance": "Real gauge measurements",
+    "endpoint": "/api/rainfall/current",
+    "files": ["data/raw/rainfall/live_receipts.sqlite"]
+  },
+  {
+    "name": "NOAA GFS regional precipitation outlook",
+    "source": "NOAA via Open-Meteo named runs",
+    "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+    "description": "Regional weather-model precipitation rather than measured rainfall.",
+    "spatial": "0.25° forecast grid",
+    "temporal": "Hourly forecast depths from six-hour initialization cycles",
+    "usage": "Current provider status and archived weather context",
+    "provenance": "Numerical weather prediction",
+    "endpoint": "/api/rainfall/current",
+    "files": ["data/raw/weather/latest.json"]
+  }
+]
